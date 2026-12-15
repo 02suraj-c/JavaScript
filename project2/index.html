@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile & Marks Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Profile & Marks Management</h1>
+
+        <!-- Step indicator -->
+        <div class="stepper">
+            <div class="step active" id="ind1"><span>1</span> Profile</div>
+            <div class="line"></div>
+            <div class="step" id="ind2"><span>2</span> Marks</div>
+            <div class="line"></div>
+            <div class="step" id="ind3"><span>3</span> Result</div>
+        </div>
+
+        <!-- Step 1: Profile -->
+        <section id="step1" class="panel">
+            <h2>Step 1: Student Profile</h2>
+            <form id="profileForm">
+                <div class="grid">
+                    <div>
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div>
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                    <div>
+                        <label for="rollNo">Roll Number</label>
+                        <input type="number" id="rollNo" min="1" required>
+                    </div>
+                    <div>
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="1" max="100" required>
+                    </div>
+                    <div>
+                        <label for="department">Department</label>
+                        <select id="department" required>
+                            <option value="">Select</option>
+                            <option>Computer Science</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="semester">Semester</label>
+                        <input type="number" id="semester" min="1" max="8" required>
+                    </div>
+                </div>
+
+                <p id="profileMsg" class="msg"></p>
+                <button type="submit" class="primary">Next: Enter Marks &rarr;</button>
+            </form>
+        </section>
+
+        <!-- Step 2: Marks -->
+        <section id="step2" class="panel hidden">
+            <h2>Step 2: Enter Marks</h2>
+            <p id="studentLabel" class="sub"></p>
+            <form id="marksForm">
+                <div id="marksContainer"></div>
+
+                <div class="preview">
+                    <div><small>Total</small><strong id="pvTotal">0</strong></div>
+                    <div><small>Percentage</small><strong id="pvPercent">0%</strong></div>
+                    <div><small>Grade</small><strong id="pvGrade">-</strong></div>
+                    <div><small>Result</small><strong id="pvResult">-</strong></div>
+                </div>
+
+                <p id="marksMsg" class="msg"></p>
+                <div class="btn-row">
+                    <button type="button" id="backBtn">&larr; Back</button>
+                    <button type="submit" class="primary">Calculate Result &rarr;</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Step 3: Result -->
+        <section id="step3" class="panel hidden">
+            <h2>Step 3: Result</h2>
+            <div id="resultBox"></div>
+        </section>
+
+        <!-- Records -->
+        <section class="panel">
+            <h2>Student Records</h2>
+            <div id="summary" class="summary"></div>
+            <div class="controls">
+                <input type="text" id="searchBox" placeholder="Search by name or roll no">
+                <select id="filterBy">
+                    <option value="all">All students</option>
+                    <option value="pass">Passed only</option>
+                    <option value="fail">Failed only</option>
+                </select>
+                <select id="sortBy">
+                    <option value="roll">Sort: Roll number</option>
+                    <option value="name">Sort: Name</option>
+                    <option value="high">Sort: Percentage (high to low)</option>
+                    <option value="low">Sort: Percentage (low to high)</option>
+                </select>
+            </div>
+            <div id="cards" class="cards"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
